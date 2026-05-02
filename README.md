@@ -62,6 +62,25 @@ docker run --rm \
   imdb-mcp
 ```
 
+### Docker Compose
+
+Alternatively, use Docker Compose to manage the container:
+
+```bash
+docker-compose up -d
+```
+
+Example `docker-compose.yml`:
+```yaml
+services:
+  imdb-mcp:
+    image: ghcr.io/danish-mar/imdb-mcp:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - WEBUI_PASSWORD=your-password
+```
+
 ## 📁 Project Structure
 
 ```text

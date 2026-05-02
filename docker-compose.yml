@@ -1,0 +1,16 @@
+services:
+  imdb-mcp:
+    image: ghcr.io/danish-mar/imdb-mcp:latest
+    container_name: imdb-mcp
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8080
+      - WEBUI_PASSWORD=${WEBUI_PASSWORD:-change-me}
+      - WEBUI_SESSION_SECRET=${WEBUI_SESSION_SECRET:-replace-this-session-secret}
+    # Optional: if you want to build locally instead
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
