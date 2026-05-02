@@ -9,6 +9,7 @@ await server.start({
     host: appConfig.host,
     port: appConfig.port,
     endpoint: appConfig.mcpEndpoint,
+    stateless: true,
   },
 });
 
